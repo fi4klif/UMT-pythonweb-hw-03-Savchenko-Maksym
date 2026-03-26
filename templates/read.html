@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Список повідомлень</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <img src="/static/logo.png" alt="Logo" class="logo">
+    <h1>Список повідомлень</h1>
+    {% if messages %}
+      <ul class="messages">
+      {% for timestamp, msg in messages %}
+        <li><strong>{{ timestamp }}:</strong> <em>{{ msg.username }}</em> — {{ msg.message }}</li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p>Немає повідомлень.</p>
+    {% endif %}
+    <p><a href="/">На головну</a></p>
+  </div>
+</body>
+</html>
